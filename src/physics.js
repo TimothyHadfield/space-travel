@@ -242,15 +242,14 @@
     };
     const lightPos = (t) => xEmit + C * (t - tEmit);
 
-    const tStart = Math.max(tEmit, tLaunch);
+    const tStart = tEmit; // before launch the rocket is sitting at the origin
     // Check feasibility near the end: does light ever catch up before rocket arrives?
     const tEnd = tLaunch + trip.tTotal;
     const fStart = lightPos(tStart) - rocketPos(tStart);
     const fEnd = lightPos(tEnd) - rocketPos(tEnd);
 
-    if (fStart >= 0) {
-      // light is already ahead of rocket — caught up immediately? Find intersection going back.
-      // (Should be rare for Earth->rocket; but e.g. light from destination catches up immediately.)
+    if (fStart > 0) return null; // emitted ahead of the rocket and moving away: never meets it
+    if (fStart === 0) {
       return {
         t: tStart,
         x: lightPos(tStart),
@@ -381,16 +380,18 @@
     const phi_peak = trip.type === 'coast'
       ? trip.a * trip.tauAccel
       : trip.a * trip.tau1;
-    const R_trip = Math.exp((2 * phi_peak) / vex_nat);         // M_initial / M_final
-    const M_initial = dryMassKg * R_trip;
-    const M_current = M_initial * Math.exp(-phi / vex_nat);
+    const total = (2 * phi_peak) / vex_nat;                     // ln(M_initial / M_final)
+    const left = Math.max(0, total - phi / vex_nat);            // ln(M_current / M_final)
+    const M_initial = dryMassKg * Math.exp(total);
+    const M_current = dryMassKg * Math.exp(left);
     const fuelMass = Math.max(0, M_current - dryMassKg);
     const fuelInitial = Math.max(0, M_initial - dryMassKg);
     return {
       totalMass: M_current,
       fuelMass,
       fuelMassInitial: fuelInitial,
-      fuelFraction: fuelInitial > 0 ? fuelMass / fuelInitial : 0,
+      fuelFraction: total > 0
+        ? Math.exp(left - total) * Math.expm1(-left) / Math.expm1(-total) : 0, // stays finite when the masses overflow
     };
   }
 

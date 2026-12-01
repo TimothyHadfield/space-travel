@@ -114,7 +114,8 @@
       if (prev && [...el.perspective.options].some(o => o.value === prev)) {
         el.perspective.value = prev;
       } else {
-        el.perspective.value = app.perspectiveId || app.scene.locations[0]?.id;
+        const known = [...el.perspective.options].some(o => o.value === app.perspectiveId);
+        el.perspective.value = known ? app.perspectiveId : app.scene.locations[0]?.id;
       }
       app.perspectiveId = el.perspective.value;
     }

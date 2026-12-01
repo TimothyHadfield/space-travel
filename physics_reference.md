@@ -175,7 +175,7 @@ Light: `x_light(t) = c·(t - t_e)`
 Rocket: `x_rocket(t) = (c²/a)·[√(1 + (at/c)²) - 1]`
 Solve `x_light(t) = x_rocket(t)` for reception time. Closed form (valid if rocket keeps accelerating):
 ```
-t_receive = (1/2)·(t_e + c/a) + (c²/a)·(1/(2c)·…)
+t_receive = t_e · (1 − a·t_e/(2c)) / (1 − a·t_e/c)      (for t_e < c/a)
 ```
 Easiest to solve numerically (Newton iteration on `f(t) = x_light(t) - x_rocket(t) = 0`). Note: if the rocket accelerates forever, messages sent from Earth after `t_e = c/a` (the Rindler horizon crossing) NEVER catch up. This is the **Rindler event horizon**.
 
@@ -258,7 +258,7 @@ After a round trip `Earth → Star (D ly) → Earth` with symmetric 4-phase jour
 
 ```
 τ_traveler = 4 · (c/a) · arcosh(1 + aD/(2c²))
-t_earth    = 4 · √( D/a + D²/(4c²) ) · (1/2)... = 2·t_trip_one_way
+t_earth    = 4 · √( D/a + D²/(4c²) ) = 2·t_trip_one_way
 age_difference = t_earth - τ_traveler
 ```
 
@@ -393,7 +393,7 @@ E_required ≳ (γ − 1) · M_f · c²     (ideal case)
 ### 11.8 Worked examples
 
 **Trip to Proxima Centauri (4.25 ly) at peak β = 0.5, one-way stop**
-- Chemical rocket (v_ex = 4,400 m/s): R = ((1.5/0.5))^(3e8 / 8800) = 3^34091 ≈ 10^16253 → **impossible**.
+- Chemical rocket (v_ex = 4,400 m/s): R = ((1.5/0.5))^(2.998e8 / 8800) = 3^34067 ≈ 10^16254 → **impossible**.
 - Ion (v_ex = 30,000): R = 3^5000 → still impossible.
 - Fusion (v_ex = 1e7): R = 3^15 ≈ 1.4×10⁷, so one-way stop needs (1.4×10⁷)² = 2×10¹⁴ mass ratio. Still impractical.
 - Antimatter (v_ex = 1e8): R = 3^1.5 ≈ 5.2, one-way stop ~27. Feasible.

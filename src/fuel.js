@@ -362,7 +362,7 @@
       if (yr > 1e6) return (yr / 1e6).toFixed(2) + ' Myr';
       if (yr > 1e3) return (yr / 1e3).toFixed(2) + ' kyr';
       if (yr > 1)   return yr.toFixed(2) + ' yr';
-      if (yr > 1/365) return (yr * 365).toFixed(1) + ' days';
+      if (yr > 1/365.25) return (yr * 365.25).toFixed(1) + ' days';
       return (yr * 31557600).toFixed(0) + ' s';
     }
     function formatBig(v) {
