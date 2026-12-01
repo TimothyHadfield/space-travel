@@ -134,7 +134,7 @@
 
     // ---------- Render results panel ----------
     function renderResults(r) {
-      const ratioStr = (r.R_trip > 1e9) ? r.R_trip.toExponential(2) : r.R_trip.toFixed(r.R_trip < 10 ? 2 : 0);
+      const ratioStr = !isFinite(r.R_trip) ? '∞' : (r.R_trip > 1e9) ? r.R_trip.toExponential(2) : r.R_trip.toFixed(r.R_trip < 10 ? 2 : 0);
       const fuelStr = formatMass(r.fuel);
       const wetStr = formatMass(r.wetMass);
       const Estr = r.Ekin.toExponential(2) + ' J';

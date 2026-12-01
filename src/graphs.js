@@ -182,7 +182,7 @@
     ctx.fillRect(0, 0, W, H);
 
     const rocket = primaryRocket(scene);
-    if (!rocket) { emptyMessage(ctx, W, H, 'No rocket to plot'); return; }
+    if (!rocket) { emptyMessage(ctx, W, H, 'No rocket to plot'); if (readoutEl) readoutEl.textContent = ''; return; }
 
     const prop = P.propulsionById(rocket.propulsionId);
     const trip = rocket.trip;

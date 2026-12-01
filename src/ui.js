@@ -408,6 +408,7 @@
         `;
         row.querySelector('.object-del').addEventListener('click', () => {
           S.removeLocation(app.scene, loc.id);
+          if (form.loc.hidden) closeAllForms(); // an open rocket/message form may list what was removed
           handlers.onSceneChange();
         });
         el.objectList.appendChild(row);
@@ -424,6 +425,7 @@
         `;
         row.querySelector('.object-del').addEventListener('click', () => {
           S.removeRocket(app.scene, r.id);
+          if (form.loc.hidden) closeAllForms(); // an open rocket/message form may list what was removed
           handlers.onSceneChange();
         });
         el.objectList.appendChild(row);
